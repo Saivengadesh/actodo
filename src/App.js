@@ -1,25 +1,31 @@
-import logo from './logo.svg';
-import './App.css';
-
+// // src/App.js
+// import Header from "./components/Header";
+// import Card from "./components/Card";
+// import TodoConatainer from "./components/TodoContainer"
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import Login from "./pages/Login";
+import SignUp from "./pages/SignUp";
+import Landing from "./pages/Landing";
+import { useState } from "react";
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+   const [users, setusers] = useState([
+    {
+      username: "sai",
+      password: "111"
+    }
+  ])
+  return( 
+    <div>
+  <BrowserRouter>
+    <Routes>
+      <Route path='/' element={<Login users={users} setusers={setusers} />} />
+      <Route path='/signup' element={<SignUp users={users} setusers={setusers}/>} />
+      <Route path='/landing' element={<Landing />} />
+
+    </Routes>
+  </BrowserRouter>
+  </div>)
 }
 
+// ✅ This line is very important
 export default App;
